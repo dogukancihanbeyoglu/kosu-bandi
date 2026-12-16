@@ -310,7 +310,11 @@ nav button.on{color:var(--ink)}
     <h3 class="sec">Koç</h3>
     <div class="group">
       <div class="it row"><div class="grow"><b>Sesli koç</b></div><label class="switch"><input type="checkbox" id="cOn" checked><span></span></label></div>
-      <div class="it"><label class="f">Bilgi verme sıklığı</label><div class="seg" id="cFreq"><button data-v="150">Az</button><button data-v="90">Normal</button><button data-v="55">Sık</button></div></div>      <div class="it"><button class="btn ghost block" id="testVoice">Sesi dene</button></div>
+      <div class="it"><label class="f">Bilgi verme sıklığı</label><div class="seg" id="cFreq"><button data-v="150">Az</button><button data-v="90">Normal</button><button data-v="55">Sık</button></div></div>
+      <div class="it row"><div class="grow"><b>Telefon sessizdeyken de konuş</b><div class="small muted">Açıkken başka uygulamadaki müzik durabilir.</div></div>
+        <label class="switch"><input type="checkbox" id="cSilent"><span></span></label></div>
+      <div class="it row"><button class="btn ghost grow" id="testVoice" style="height:46px;font-size:15px">Sesi dene</button>
+        <button class="btn ghost grow" id="diagBtn" style="height:46px;font-size:15px">Ses testi</button></div>
     </div>
     <h3 class="sec">Veriler</h3>
     <div class="group">
@@ -478,7 +482,7 @@ const progBul = id => tumProgramlar().find(p => p.id === id);
 const progSure = p => p.adimlar.reduce((a, s) => a + s[0], 0);
 
 /* ============ Profil ============ */
-let profil = Object.assign({ ad: "", kg: 65, dogum: "", tip: "normal", onay: false, koc: true, siklik: 90, hiz: 1 }, store.get("kb_profil", {}));
+let profil = Object.assign({ ad: "", kg: 65, dogum: "", tip: "normal", koc: true, siklik: 90, sessizMod: true }, store.get("kb_profil", {}));
 const profilKaydet = () => store.set("kb_profil", profil);
 function dogumHaftasi() {
   if (!profil.dogum) return null;
@@ -498,8 +502,23 @@ const koc = {
   // iOS'ta <audio> yalnızca dokunuşla çalabiliyor; Web Audio bir kez açıldıktan sonra antrenman boyunca kendiliğinden çalabilir.
   harita: {}, kuyruk: [], oynuyor: false, ttsSes: null, ctx: null, kaynak: null, nesil: 0, tampon: new Map(),
   async yukle() {
-    try { this.harita = await (await fetch(`ses/${SES_ADI}/liste.json`, { cache: "no-cache" })).json(); } catch { this.harita = {}; }
-    try { if (navigator.audioSession) navigator.audioSession.type = "transient"; } catch {}
+    try { this.harita = await (await fetch(`ses/${SES_ADI}/liste.json`, { cache: "no-cache" })).json(); this.listeHata = null; }
+    catch (e) { this.harita = {}; this.listeHata = String(e && e.message || e); }
+  },
+  oturumTuru() {
+    // "playback": telefon sessizdeyken de çalar (başka uygulamadaki müziği durdurabilir); "transient": müzikle karışır
+    try { if (navigator.audioSession) navigator.audioSession.type = profil.sessizMod ? "playback" : "transient"; } catch {}
+  },
+  sessizHile() {
+    // iOS'ta Web Audio, sessiz düğmesi açıkken susar. Arkada sessiz bir <audio> döngüsü çalmak bunu aşar.
+    if (!profil.sessizMod) { if (this.sessizEl) { this.sessizEl.pause(); this.sessizEl = null; } return; }
+    if (this.sessizEl) { if (this.sessizEl.paused) this.sessizEl.play().catch(() => {}); return; }
+    const n = 8000, buf = new ArrayBuffer(44 + n * 2), d = new DataView(buf), w = (o, s) => [...s].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0)));
+    w(0, "RIFF"); d.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+    d.setUint32(24, 8000, true); d.setUint32(28, 16000, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, "data"); d.setUint32(40, n * 2, true);
+    const el = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
+    el.loop = true; el.setAttribute("playsinline", ""); el.play().then(() => { this.sessizEl = el; }).catch(() => {});
+    this.sessizEl = el;
   },
   ttsSec() {
     if (!window.speechSynthesis) return;
@@ -508,6 +527,7 @@ const koc = {
   },
   kilitAc() {
     // Her dokunuşta çağrılır: ses bağlamını oluşturur ya da uyandırır
+    this.oturumTuru(); this.sessizHile();
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     if (!this.ctx) this.ctx = new AC();
@@ -1101,6 +1121,61 @@ $("#pKg").oninput = e => { profil.kg = parseFloat(e.target.value) || 65; profilK
 $("#pBirth").onchange = e => { profil.dogum = e.target.value; profilKaydet(); programlariCiz(); };
 $("#cOn").onchange = e => { profil.koc = e.target.checked; profilKaydet(); ciz(); };
 $("#testVoice").onclick = () => { koc.kilitAc(); const k = profil.koc; profil.koc = true; koc.soyle([C.test]); profil.koc = k; };
+$("#cSilent").checked = !!profil.sessizMod;
+$("#cSilent").onchange = e => { profil.sessizMod = e.target.checked; profilKaydet(); koc.kilitAc(); };
+
+/* ---- Ses testi: hangi çalma yolunun bu telefonda çalıştığını gösterir ---- */
+$("#diagBtn").onclick = () => {
+  const dosya = koc.harita[C.test];
+  sheetAc(`<h2 style="margin-top:8px">Ses testi</h2>
+    <p class="sub">Her düğmeye sırayla bas ve hangisinde ses duyduğunu not et. Bu ekranın görüntüsünü gönderirsen sorunu bulurum.</p>
+    <div class="group" id="diagInfo" style="font-size:13px;font-family:ui-monospace,monospace"></div>
+    <div class="stack" style="margin-top:14px">
+      <button class="btn ghost block" data-t="1">1 · Web Audio (koçun kullandığı)</button>
+      <button class="btn ghost block" data-t="2">2 · Ses dosyası (audio)</button>
+      <button class="btn ghost block" data-t="3">3 · Telefonun kendi sesi</button>
+      <button class="btn ghost block" data-t="4">4 · Bip sesi (Web Audio)</button>
+    </div>
+    <div class="card" style="margin-top:14px;font-size:13px;font-family:ui-monospace,monospace;white-space:pre-wrap" id="diagLog">Sonuçlar burada görünecek.</div>`);
+  const log = m => { const l = $("#diagLog"); l.textContent = (l.textContent.startsWith("Sonuçlar") ? "" : l.textContent + "\n") + m; };
+  const bilgi = () => {
+    const sat = [
+      ["Ses listesi", koc.listeHata ? "HATA: " + koc.listeHata : Object.keys(koc.harita).length + " parça"],
+      ["Web Audio", koc.ctx ? koc.ctx.state : (window.AudioContext || window.webkitAudioContext ? "henüz açılmadı" : "YOK")],
+      ["audioSession", navigator.audioSession ? navigator.audioSession.type : "yok"],
+      ["Sessiz mod hilesi", profil.sessizMod ? (koc.sessizEl && !koc.sessizEl.paused ? "çalışıyor" : "açık, çalmıyor") : "kapalı"],
+      ["Telefon sesi", window.speechSynthesis ? speechSynthesis.getVoices().filter(v => /^tr/i.test(v.lang)).length + " Türkçe ses" : "YOK"],
+      ["Koç", profil.koc ? "açık" : "KAPALI"],
+      ["Tarayıcı", navigator.userAgent.replace(/.*\) /, "").slice(0, 60)]
+    ];
+    $("#diagInfo").innerHTML = sat.map(([a, b]) => `<div class="it row"><span class="grow muted">${a}</span><span>${esc(b)}</span></div>`).join("");
+  };
+  bilgi();
+  $$("#sheetBody [data-t]").forEach(b => b.onclick = async () => {
+    const t = b.dataset.t;
+    try {
+      if (t === "1") {
+        koc.kilitAc();
+        if (!dosya) throw new Error("ses listesi yüklenmemiş");
+        const buf = await koc.al(dosya);
+        const src = koc.ctx.createBufferSource(); src.buffer = buf; src.connect(koc.ctx.destination); src.start();
+        log(`1: çalındı (${buf.duration.toFixed(1)} sn, durum ${koc.ctx.state})`);
+      } else if (t === "2") {
+        if (!dosya) throw new Error("ses listesi yüklenmemiş");
+        const a = new Audio(`ses/${SES_ADI}/${dosya}.mp3`); await a.play(); log("2: çalındı");
+      } else if (t === "3") {
+        if (!window.speechSynthesis) throw new Error("speechSynthesis yok");
+        const u = new SpeechSynthesisUtterance("Merhaba, bu telefonun kendi sesi."); u.lang = "tr-TR";
+        u.onend = () => log("3: bitti"); u.onerror = e => log("3: HATA " + e.error); speechSynthesis.speak(u); log("3: başlatıldı");
+      } else {
+        koc.kilitAc();
+        const o = koc.ctx.createOscillator(), g = koc.ctx.createGain(); o.frequency.value = 880; g.gain.value = 0.3;
+        o.connect(g).connect(koc.ctx.destination); o.start(); o.stop(koc.ctx.currentTime + 0.4); log(`4: bip (durum ${koc.ctx.state})`);
+      }
+    } catch (e) { log(`${t}: HATA ${e && (e.name || "")} ${e && e.message || e}`); }
+    setTimeout(bilgi, 300);
+  });
+};
 
 /* ---- Başlangıç ---- */
 /* ---- Veri yedeği ---- */
