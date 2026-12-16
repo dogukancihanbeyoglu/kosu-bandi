@@ -3,187 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#F5F2EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0A0A0F">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Adım Adım</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23D9654B'/><path d='M14 44h36M20 36l8-14 8 10 8-12' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FF8A5B'/><stop offset='1' stop-color='%23FF3D81'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><path d='M14 42l10-14 8 9 7-11 11 16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <style>
 :root{
-  --bg:#F5F2EE; --surface:#FFFFFF; --surface2:#EFEAE4; --ink:#1E1B18; --muted:#6F675F; --faint:#A69D93;
-  --line:#E4DDD5; --accent:#D9654B; --accent-ink:#FFFFFF; --accent-soft:#F8E3DC;
-  --sage:#3F7A66; --sage-soft:#DDEBE4; --warn:#B7791F; --warn-soft:#FBEFD9;
-  --shadow:0 1px 2px rgba(30,27,24,.05),0 6px 24px rgba(30,27,24,.06);
-  --r:22px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#151413; --surface:#1F1D1B; --surface2:#2A2724; --ink:#F3EEE8; --muted:#A59C92; --faint:#6E665E;
-    --line:#332F2B; --accent:#F0846A; --accent-ink:#1A1210; --accent-soft:#3A2520;
-    --sage:#7CC1A6; --sage-soft:#1E302A; --warn:#E5B35C; --warn-soft:#33291A;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#151413; --surface:#1F1D1B; --surface2:#2A2724; --ink:#F3EEE8; --muted:#A59C92; --faint:#6E665E;
-  --line:#332F2B; --accent:#F0846A; --accent-ink:#1A1210; --accent-soft:#3A2520;
-  --sage:#7CC1A6; --sage-soft:#1E302A; --warn:#E5B35C; --warn-soft:#33291A;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --bg:#0A0A0F; --ink:#F5F5F7; --muted:#8E8E9A; --faint:#55555F;
+  --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09); --stroke:rgba(255,255,255,.08); --line:rgba(255,255,255,.10);
+  --c1:#FF8A5B; --c2:#FF3D81; --accent:#FF5A6E; --grad:linear-gradient(135deg,var(--c1),var(--c2));
+  --sage:#34D399; --mint:#34D399; --sky:#5AC8FA; --violet:#A78BFA; --amber:#FBBF24; --heart:#FF4D6D;
+  --r:24px;
+  --num:ui-rounded,"SF Pro Rounded","SF Pro Display",-apple-system,system-ui,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
-  padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));min-height:100vh;
-  -webkit-font-smoothing:antialiased;overscroll-behavior:none}
+  padding:env(safe-area-inset-top) 0 calc(110px + env(safe-area-inset-bottom));min-height:100vh;
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20% -30% auto;height:520px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,90,110,.22),transparent 70%) 10% 0/70% 100% no-repeat,
+             radial-gradient(closest-side,rgba(167,139,250,.14),transparent 70%) 95% 10%/60% 90% no-repeat}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input,select{font:inherit;color:var(--ink)}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px}
-.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Üst bar */
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
-.brand{font-weight:750;font-size:22px;letter-spacing:-.02em}
-.brand small{display:block;font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--surface);
-  box-shadow:var(--shadow);font-size:14px;font-weight:600}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--faint)}
-.pill.ok .dot{background:var(--sage);box-shadow:0 0 0 4px var(--sage-soft)}
+header{display:flex;align-items:center;gap:12px;padding:16px 0 4px}
+.me{width:44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;flex:none;
+  box-shadow:0 6px 20px rgba(255,61,129,.35)}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:20px;font-weight:750;letter-spacing:-.02em}
+.brand small{display:block;font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--stroke);
+  font-size:14px;font-weight:650;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill svg{width:16px;height:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.pill.ok .dot{background:var(--mint);box-shadow:0 0 0 4px rgba(52,211,153,.18),0 0 12px var(--mint)}
 .pill.err .dot{background:var(--accent)}
 
-h2{font-size:28px;letter-spacing:-.02em;margin:18px 0 4px}
-.sub{color:var(--muted);margin:0 0 16px}
-.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+h2{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:22px 0 4px}
+h3.sec{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 4px 10px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
 .stack>*+*{margin-top:12px}
 .row{display:flex;align-items:center;gap:12px}
 .grow{flex:1;min-width:0}
 .muted{color:var(--muted)} .small{font-size:13px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:16px;
-  background:var(--accent);color:var(--accent-ink);font-weight:650;font-size:17px;transition:transform .1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 24px;border-radius:18px;
+  background:var(--grad);color:#fff;font-weight:700;font-size:17px;box-shadow:0 10px 30px -8px rgba(255,61,129,.55);transition:transform .12s}
 .btn:active{transform:scale(.97)}
-.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--stroke)}
 .btn.block{width:100%}
-.btn:disabled{opacity:.45}
-.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:650;background:var(--surface2);color:var(--muted)}
-.tag.sage{background:var(--sage-soft);color:var(--sage)}
-.tag.acc{background:var(--accent-soft);color:var(--accent)}
-.note{border-radius:16px;padding:14px 16px;background:var(--warn-soft);color:var(--ink);font-size:14px}
-.note b{color:var(--warn)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--card2);color:var(--muted);white-space:nowrap}
+.tag.sage{background:rgba(52,211,153,.14);color:var(--mint)}
+.tag.acc{background:rgba(255,90,110,.15);color:#FF8A9A}
+.note{border-radius:18px;padding:14px 16px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.18);font-size:14px;color:#E9E3D3}
+.note b{color:var(--amber)}
+.hidden{display:none!important}
+.center{text-align:center}
+
+/* Haftalık özet (ana sayfa) */
+.hero{background:linear-gradient(135deg,rgba(255,138,91,.22),rgba(255,61,129,.18) 55%,rgba(167,139,250,.16));border:1px solid rgba(255,255,255,.1)}
+.hero .big2{font-family:var(--num);font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.hero .big2 small{font-size:16px;color:var(--muted);font-weight:600;margin-left:4px}
+.prog-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:14px}
+.prog-bar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .6s}
+.mini-stats{display:flex;gap:18px;margin-top:14px}
+.mini-stats div{font-size:12px;color:var(--muted)}
+.mini-stats b{display:block;font-family:var(--num);font-size:18px;color:var(--ink)}
 
 /* Program kartları */
-.prog{display:block;width:100%;text-align:left}
-.prog h3{margin:0;font-size:18px;letter-spacing:-.01em}
-.prog .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;white-space:nowrap;color:var(--muted);font-size:14px;margin-top:4px}
-.levels{display:inline-flex;gap:3px}.levels i{width:6px;height:6px;border-radius:2px;background:var(--line)}
-.levels i.on{background:var(--accent)}
-.spark{display:flex;align-items:flex-end;gap:2px;height:36px;margin-top:14px}
-.spark span{display:block;background:var(--accent);opacity:.85;border-radius:3px 3px 1px 1px;min-height:3px}
+.prog{display:block;width:100%;text-align:left;transition:transform .12s}
+.prog:active{transform:scale(.98)}
+.prog:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--lv)}
+.prog:after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,var(--lv),transparent);opacity:.16;pointer-events:none}
+.prog .lvl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lv)}
+.prog h4{margin:2px 0 0;font-size:21px;font-weight:750;letter-spacing:-.02em}
+.prog .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--muted);font-size:14px}
+.prog .meta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.prog .meta b{color:var(--ink);font-family:var(--num);font-weight:700}
+.ico{width:16px;height:16px;flex:none}
+.spark{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:16px}
+.spark span{display:block;background:var(--lv);opacity:.9;border-radius:4px 4px 2px 2px;min-height:4px}
 
 /* Antrenman */
-.ring-wrap{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:8px auto 0}
-.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.state i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.state.live i{background:var(--mint);animation:nabiz 1.6s infinite}
+.state.pause i{background:var(--amber)}
+@keyframes nabiz{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+.ring-wrap{position:relative;width:min(80vw,310px);aspect-ratio:1;margin:10px auto 0}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ring-wrap #ring{filter:drop-shadow(0 0 10px rgba(255,61,129,.55))}
 .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.big{font-size:64px;font-weight:700;letter-spacing:-.04em;line-height:1}
-.big small{font-size:20px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:2px}
-.stepname{font-weight:650;font-size:17px;margin-top:8px}
-.stepleft{color:var(--muted);font-size:15px;margin-top:2px}
-.stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stat{background:var(--surface);border-radius:18px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:20px;letter-spacing:-.02em}
-.stat span{font-size:12px;color:var(--muted)}
-.timeline{display:flex;align-items:flex-end;gap:2px;height:54px;position:relative}
-.timeline span{display:block;border-radius:4px 4px 1px 1px;background:var(--line)}
-.timeline span.done{background:var(--accent);opacity:.35}
-.timeline span.cur{background:var(--accent)}
-.tl-marker{position:absolute;bottom:-6px;width:2px;height:66px;background:var(--ink);border-radius:2px;transition:left .5s linear}
-.controls{display:grid;grid-template-columns:64px 1fr 64px;gap:12px;align-items:center}
-.round{height:64px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);font-size:26px;font-weight:600}
-.round:active{transform:scale(.95)}
-.mainbtn{height:72px;border-radius:24px;font-size:20px}
-.linkbtn{color:var(--muted);font-size:15px;font-weight:600;padding:10px}
-.coachline{display:flex;gap:12px;align-items:flex-start}
-.avatar{flex:none;width:40px;height:40px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center}
-.avatar svg{width:22px;height:22px}
-.bubble{background:var(--surface);border-radius:4px 18px 18px 18px;padding:12px 14px;box-shadow:var(--shadow);font-size:15px;min-height:46px}
+.big{font-family:var(--num);font-size:76px;font-weight:800;letter-spacing:-.04em;line-height:.95}
+.big small{font-size:20px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:3px}
+.ring-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stepname{font-weight:700;font-size:17px;margin-top:10px}
+.stepleft{color:var(--muted);font-size:15px;margin-top:2px;font-family:var(--num)}
+.total{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:var(--num);font-size:13px;color:var(--muted)}
+.total .prog-bar{flex:1;margin:0;height:6px}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--stroke);border-radius:20px;padding:12px 6px 10px;text-align:center}
+.stat svg{width:18px;height:18px;margin-bottom:4px}
+.stat b{display:block;font-family:var(--num);font-size:21px;font-weight:750;letter-spacing:-.02em}
+.stat span{font-size:11px;color:var(--muted);font-weight:600}
+.timeline{display:flex;align-items:flex-end;gap:3px;height:56px;position:relative}
+.timeline span{display:block;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.12)}
+.timeline span.done{background:var(--grad);opacity:.45}
+.timeline span.cur{background:var(--grad);box-shadow:0 0 14px rgba(255,61,129,.6)}
+.tl-marker{position:absolute;bottom:-6px;width:2px;height:68px;background:#fff;border-radius:2px;transition:left .5s linear;box-shadow:0 0 8px #fff}
+.controls{display:grid;grid-template-columns:66px 1fr 66px;gap:12px;align-items:center;margin-top:18px}
+.round{height:66px;border-radius:50%;background:var(--card2);border:1px solid var(--stroke);font-size:30px;font-weight:500;display:grid;place-items:center}
+.round:active{transform:scale(.93)}
+.mainbtn{height:66px;border-radius:33px;font-size:19px}
+.mainbtn.ghost{background:var(--card2)}
+.linkbtn{color:var(--muted);font-size:15px;font-weight:650;padding:12px 8px}
+.coachline{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 18px rgba(255,61,129,.35)}
+.avatar svg{width:20px;height:20px}
+.bubble{background:var(--card);border:1px solid var(--stroke);border-radius:6px 20px 20px 20px;padding:12px 15px;font-size:15px;min-height:46px;line-height:1.45}
+.speaking .avatar{animation:konus 1s infinite}
+@keyframes konus{50%{box-shadow:0 0 0 6px rgba(255,61,129,.25)}}
 
 /* İstatistik */
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kpi{background:var(--surface);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
-.kpi b{display:block;font-size:22px;letter-spacing:-.02em}
-.kpi span{font-size:12px;color:var(--muted)}
-.chart{position:relative}
+.kpi{background:var(--card);border:1px solid var(--stroke);border-radius:20px;padding:14px}
+.kpi svg{width:18px;height:18px;display:block;margin-bottom:8px}
+.kpi b{display:block;font-family:var(--num);font-size:24px;font-weight:750;letter-spacing:-.02em}
+.kpi span{font-size:12px;color:var(--muted);font-weight:600}
+.chart{position:relative;margin-top:10px}
 .chart svg{display:block;width:100%;height:180px;overflow:visible}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:10px;
+.tip{position:absolute;pointer-events:none;background:#fff;color:#111;font-size:13px;font-weight:600;padding:6px 10px;border-radius:10px;
   transform:translate(-50%,-100%);white-space:nowrap;opacity:0;transition:opacity .15s}
-.hist-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.hist-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .hist-item:first-child{border-top:0}
-.hist-date{width:46px;text-align:center;flex:none}
-.hist-date b{display:block;font-size:20px;line-height:1}
-.hist-date span{font-size:11px;color:var(--muted);text-transform:uppercase}
+.hist-date{width:48px;height:52px;border-radius:14px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.hist-date b{font-family:var(--num);font-size:20px;line-height:1}
+.hist-date span{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-top:2px}
 
 /* Form */
-label.f{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
-.input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);padding:0 14px;font-size:17px}
-.seg{display:flex;background:var(--surface2);border-radius:14px;padding:4px;gap:4px}
-.seg button{flex:1;height:42px;border-radius:11px;font-weight:600;color:var(--muted)}
-.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.group{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);overflow:hidden}
+.group>.it{padding:14px 16px;border-top:1px solid var(--line)}
+.group>.it:first-child{border-top:0}
+label.f{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.input{width:100%;height:50px;border-radius:14px;border:1px solid var(--stroke);background:rgba(255,255,255,.06);padding:0 14px;font-size:17px;outline:none}
+.input:focus{border-color:var(--accent)}
+input[type=date].input{color-scheme:dark}
+.seg{display:flex;background:rgba(255,255,255,.06);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;height:42px;border-radius:11px;font-weight:650;color:var(--muted);font-size:15px}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 4px 14px -4px rgba(255,61,129,.6)}
 .switch{position:relative;width:52px;height:32px;flex:none}
 .switch input{opacity:0;position:absolute;inset:0;margin:0}
-.switch span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s;pointer-events:none}
-.switch span:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.switch input:checked+span{background:var(--sage)}
+.switch span{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.14);transition:.2s;pointer-events:none}
+.switch span:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.switch input:checked+span{background:var(--mint)}
 .switch input:checked+span:after{transform:translateX(20px)}
-.steprow{display:grid;grid-template-columns:1fr 1fr 40px;gap:8px;align-items:center}
+.steprow{display:grid;grid-template-columns:1fr 1fr 50px;gap:8px;align-items:center}
 
-/* Tab bar */
-nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--surface) 88%,transparent);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);
-  padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:10}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--faint);padding:6px 12px;min-width:64px}
-nav button svg{width:24px;height:24px}
-nav button.on{color:var(--accent)}
+/* Yüzen menü */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(92vw,420px);z-index:10;
+  background:rgba(28,28,34,.72);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:6px;display:flex;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:650;color:var(--muted);padding:8px 0;border-radius:22px;transition:.2s}
+nav button svg{width:23px;height:23px}
+nav button.on{color:#fff;background:rgba(255,255,255,.1)}
+nav button.on svg{stroke:url(#navgrad)}
 
 /* Alt sayfa */
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .sheet-bg.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:26px 26px 0 0;
-  max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
-  padding:10px 0 calc(20px + env(safe-area-inset-bottom))}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:#15151B;border-top:1px solid var(--stroke);border-radius:30px 30px 0 0;
+  max-height:90vh;overflow:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  padding:10px 0 calc(24px + env(safe-area-inset-bottom))}
 .sheet.open{transform:none}
-.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 6px}
-.steplist .s{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.grab{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 6px}
+.steplist .s{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .steplist .s:first-child{border-top:0}
-.steplist .bar{height:8px;border-radius:4px;background:var(--accent)}
-.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-150%);background:var(--ink);color:var(--bg);
-  padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;z-index:40;transition:transform .3s;max-width:90vw;text-align:center}
+.steplist .bar{height:8px;border-radius:4px;background:var(--grad)}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-160%);background:#fff;color:#111;
+  padding:12px 18px;border-radius:16px;font-size:15px;font-weight:650;z-index:40;transition:transform .3s;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.show{transform:translate(-50%,0)}
-.hidden{display:none!important}
-.center{text-align:center}
-.empty{padding:40px 20px;text-align:center;color:var(--muted)}
-.empty svg{width:56px;height:56px;color:var(--faint);margin-bottom:8px}
+.empty{padding:60px 20px;text-align:center;color:var(--muted)}
+.empty .eico{width:76px;height:76px;border-radius:50%;background:var(--card2);display:grid;place-items:center;margin:0 auto 16px}
+.empty svg{width:34px;height:34px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="navgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#FF3D81"/></linearGradient>
+  <linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#FF3D81"/></linearGradient>
+  <linearGradient id="mintgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+</defs></svg>
 <div class="wrap">
   <header>
-    <div class="brand">Adım Adım<small id="hello">Koşu bandı koçun</small></div>
+    <div class="me" id="meIni">A</div>
+    <div class="brand"><b id="hello">Adım Adım</b><small id="helloSub">Koşu bandı koçun</small></div>
     <button class="pill" id="connBtn"><span class="dot"></span><span id="connTxt">Bağlan</span></button>
   </header>
 
-  <div id="noBt" class="note hidden" style="margin-top:12px">
+  <div id="noBt" class="note hidden" style="margin-top:14px">
     <b>Bluetooth bu tarayıcıda yok.</b> iPhone'da bu sayfayı App Store'daki ücretsiz <b>Bluefy</b> tarayıcısıyla aç.
     Bant bağlanmadan da programlara ve istatistiklere bakabilirsin.
   </div>
 
   <!-- PROGRAMLAR -->
   <section id="tab-programlar">
-    <h2>Programlar</h2>
-    <p class="sub" id="recoTxt">Doğum sonrası, adım adım güçlenmek için hazırlandı.</p>
-    <div id="resumeCard" class="card hidden" style="margin-bottom:12px;background:var(--accent-soft);box-shadow:none">
+    <div class="card hero" style="margin-top:18px">
+      <div class="row"><span class="small muted grow" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">Bu hafta</span><span class="tag sage" id="heroStreak">0 gün seri</span></div>
+      <div class="big2" style="margin-top:8px"><span id="heroMin">0</span><small>/ 150 dk</small></div>
+      <div class="prog-bar"><i id="heroBar" style="width:0%"></i></div>
+      <div class="mini-stats"><div><b id="heroKm">0</b>km</div><div><b id="heroKcal">0</b>kcal</div><div><b id="heroSess">0</b>antrenman</div></div>
+    </div>
+    <div id="resumeCard" class="card hidden" style="margin-top:12px;border-color:rgba(255,90,110,.35)">
       <div class="row">
-        <div class="grow"><b>Yarım kalan antrenman</b><div class="small muted" id="resumeInfo"></div></div>
-        <button class="btn" id="resumeBtn" style="height:44px;padding:0 16px">Devam et</button>
+        <div class="grow"><b>Yarım kalan antrenman</b><div class="small muted num" id="resumeInfo"></div></div>
+        <button class="btn" id="resumeBtn" style="height:44px;padding:0 18px;font-size:15px">Devam et</button>
       </div>
     </div>
+    <h3 class="sec">Programlar</h3>
+    <p class="sub" id="recoTxt" style="margin:-4px 4px 14px">Doğum sonrası, adım adım güçlenmek için hazırlandı.</p>
     <div id="safety" class="note" style="margin-bottom:12px">
       <b>Önce doktorun onayı.</b> Doğum sonrası egzersize başlamadan önce kontrol muayenesini olmalısın. Genelde normal doğumda 6., sezaryende 8. haftadan sonra başlanır.
       Kanama artarsa, ağrı, baş dönmesi, pelvik bölgede ağırlık hissi ya da idrar kaçırma olursa dur ve doktoruna danış.
@@ -195,48 +239,48 @@ nav button.on{color:var(--accent)}
   <!-- ANTRENMAN -->
   <section id="tab-antrenman" class="hidden">
     <div id="wEmpty" class="empty">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <div style="font-weight:650;color:var(--ink);font-size:18px">Aktif antrenman yok</div>
-      <div>Programlar sekmesinden bir program seç.</div>
+      <div class="eico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#navgrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+      <div style="font-weight:750;color:var(--ink);font-size:20px">Aktif antrenman yok</div>
+      <div style="margin-top:4px">Programlar sekmesinden bir program seç.</div>
     </div>
     <div id="wActive" class="hidden">
-      <div class="row" style="margin-top:14px">
-        <div class="grow"><div class="small muted" id="wProgName"></div><div style="font-weight:700;font-size:20px" id="wState">Hazır</div></div>
-        <span class="tag acc num" id="wTotal">00:00 / 00:00</span>
+      <div class="row" style="margin-top:16px">
+        <div class="grow"><div class="small muted" id="wProgName" style="font-weight:600"></div><div class="state" id="wStateBox"><i></i><span id="wState">Hazır</span></div></div>
       </div>
       <div class="ring-wrap">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/>
-          <circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .5s linear"/></svg>
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
+          <circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="url(#ringgrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .5s linear"/></svg>
         <div class="ring-center">
-          <div class="small muted">hedef hız</div>
-          <div class="big num" id="wTarget">0,0<small>km/s</small></div>
+          <div class="ring-label">hedef hız</div>
+          <div class="big" id="wTarget">0,0<small>km/s</small></div>
           <div class="stepname" id="wStep">—</div>
-          <div class="stepleft num" id="wStepLeft"></div>
+          <div class="stepleft" id="wStepLeft"></div>
         </div>
       </div>
-      <div class="stats4" style="margin-top:14px">
-        <div class="stat"><b class="num" id="sSpeed">0,0</b><span>bant km/s</span></div>
-        <div class="stat"><b class="num" id="sDist">0,00</b><span>km</span></div>
-        <div class="stat"><b class="num" id="sKcal">0</b><span>kcal</span></div>
-        <div class="stat"><b class="num" id="sHr">—</b><span>nabız</span></div>
+      <div class="total"><span id="wElapsed">00:00</span><div class="prog-bar"><i id="wBar" style="width:0%"></i></div><span id="wTotal">00:00</span></div>
+      <div class="stats4">
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg><b id="sSpeed">0,0</b><span>bant km/s</span></div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b id="sDist">0,00</b><span>km</span></div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.9-3.2-6.4-4.4-10.4C12 7 10 9.6 10 12c-1.5-.7-2.3-2-2.5-3.5C6 10 5 12.4 5 15.4 5 19.3 8 22 12 22z"/></svg><b id="sKcal">0</b><span>kcal</span></div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="var(--heart)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg><b id="sHr">—</b><span>nabız</span></div>
       </div>
       <div class="card" style="margin-top:12px;padding:16px 16px 20px">
-        <div class="row small muted" style="margin-bottom:10px"><span class="grow">Program akışı</span><span id="wNext"></span></div>
+        <div class="row small muted" style="margin-bottom:12px;font-weight:600"><span class="grow">Program akışı</span><span id="wNext"></span></div>
         <div class="timeline" id="timeline"></div>
       </div>
-      <div class="coachline" style="margin-top:14px">
-        <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div class="coachline" id="coachLine">
+        <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
         <div class="bubble grow" id="coachTxt">Hazır olduğunda başlat'a bas.</div>
       </div>
-      <div class="controls" style="margin-top:16px">
+      <div class="controls">
         <button class="round" id="minusBtn" aria-label="Yavaşla">−</button>
         <button class="btn mainbtn" id="mainBtn">Başlat</button>
         <button class="round" id="plusBtn" aria-label="Hızlan">+</button>
       </div>
-      <div class="row" style="justify-content:space-between;margin-top:8px">
+      <div class="row" style="justify-content:space-between;margin-top:6px">
         <button class="linkbtn" id="skipBtn">Sonraki adım ›</button>
         <button class="linkbtn" id="muteBtn">Koç: açık</button>
-        <button class="linkbtn" id="finishBtn" style="color:var(--accent)">Bitir</button>
+        <button class="linkbtn" id="finishBtn" style="color:#FF8A9A">Bitir</button>
       </div>
     </div>
   </section>
@@ -245,63 +289,59 @@ nav button.on{color:var(--accent)}
   <section id="tab-istatistik" class="hidden">
     <h2>İstatistikler</h2>
     <p class="sub">Haftalık hedef: Dünya Sağlık Örgütü'nün doğum sonrası için önerdiği 150 dakika.</p>
-    <div class="card row" style="gap:18px">
-      <div style="position:relative;width:104px;height:104px;flex:none">
-        <svg viewBox="0 0 120 120" style="width:100%;height:100%;transform:rotate(-90deg)"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/>
-          <circle id="weekRing" cx="60" cy="60" r="50" fill="none" stroke="var(--sage)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2"/></svg>
+    <div class="card hero row" style="gap:18px">
+      <div style="position:relative;width:108px;height:108px;flex:none">
+        <svg viewBox="0 0 120 120" style="width:100%;height:100%;transform:rotate(-90deg);overflow:visible"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/>
+          <circle id="weekRing" cx="60" cy="60" r="50" fill="none" stroke="url(#mintgrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" style="filter:drop-shadow(0 0 8px rgba(52,211,153,.5));transition:stroke-dashoffset .6s"/></svg>
         <div class="ring-center"><b class="num" style="font-size:24px" id="weekPct">0%</b></div>
       </div>
       <div class="grow">
-        <div class="small muted">Bu hafta</div>
-        <div style="font-size:28px;font-weight:700;letter-spacing:-.02em" class="num" id="weekMin">0 dk</div>
+        <div class="small muted" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">Bu hafta</div>
+        <div style="font-size:34px;font-weight:800;letter-spacing:-.03em" class="num" id="weekMin">0 dk</div>
         <div class="small muted" id="weekLeft">Hedefe 150 dk var</div>
       </div>
     </div>
     <div class="kpis" style="margin-top:12px">
-      <div class="kpi"><b class="num" id="kSess">0</b><span>antrenman</span></div>
-      <div class="kpi"><b class="num" id="kKm">0</b><span>toplam km</span></div>
-      <div class="kpi"><b class="num" id="kKcal">0</b><span>toplam kcal</span></div>
-    </div>
-    <div class="kpis" style="margin-top:8px">
-      <div class="kpi"><b class="num" id="kStreak">0</b><span>gün seri</span></div>
-      <div class="kpi"><b class="num" id="kAvg">0</b><span>ort. km/s</span></div>
-      <div class="kpi"><b class="num" id="kHours">0</b><span>toplam saat</span></div>
+      <div class="kpi"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c2)" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b class="num" id="kSess">0</b><span>antrenman</span></div>
+      <div class="kpi"><svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b class="num" id="kKm">0</b><span>toplam km</span></div>
+      <div class="kpi"><svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.9-3.2-6.4-4.4-10.4C12 7 10 9.6 10 12c-1.5-.7-2.3-2-2.5-3.5C6 10 5 12.4 5 15.4 5 19.3 8 22 12 22z"/></svg><b class="num" id="kKcal">0</b><span>toplam kcal</span></div>
+      <div class="kpi"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b class="num" id="kStreak">0</b><span>gün seri</span></div>
+      <div class="kpi"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg><b class="num" id="kAvg">0</b><span>ort. km/s</span></div>
+      <div class="kpi"><svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b class="num" id="kHours">0</b><span>toplam saat</span></div>
     </div>
     <div class="card" style="margin-top:12px">
       <div class="row"><b class="grow">Son 8 hafta</b><span class="small muted">dakika / hafta</span></div>
       <div class="chart" id="chart"><svg id="chartSvg"></svg><div class="tip" id="chartTip"></div></div>
     </div>
-    <div class="card" style="margin-top:12px">
-      <b>Geçmiş</b>
-      <div id="history" style="margin-top:6px"></div>
-    </div>
+    <h3 class="sec">Geçmiş</h3>
+    <div class="card" style="padding:6px 16px"><div id="history"></div></div>
   </section>
 
   <!-- PROFİL -->
   <section id="tab-profil" class="hidden">
     <h2>Profil</h2>
-    <p class="sub">Kalori hesabı ve program önerileri için kullanılır. Bilgiler yalnızca bu telefonda saklanır.</p>
-    <div class="card stack">
-      <div><label class="f" for="pName">Adın</label><input class="input" id="pName" placeholder="Koç sana adınla seslensin"></div>
-      <div><label class="f" for="pKg">Kilon (kg)</label><input class="input" id="pKg" type="number" inputmode="decimal" placeholder="65"></div>
-      <div><label class="f" for="pBirth">Doğum tarihi (bebeğin)</label><input class="input" id="pBirth" type="date"></div>
-      <div><label class="f">Doğum şekli</label><div class="seg" id="pType"><button data-v="normal">Normal</button><button data-v="sezaryen">Sezaryen</button></div></div>
-      <div class="row"><div class="grow"><b>Doktor onayı aldım</b><div class="small muted">Egzersize başlamak için kontrol muayenesi yapıldı.</div></div>
+    <p class="sub">Kalori hesabı ve program önerileri için. Bilgiler yalnızca bu telefonda saklanır.</p>
+    <div class="group">
+      <div class="it"><label class="f" for="pName">Adın</label><input class="input" id="pName" placeholder="Adın"></div>
+      <div class="it"><label class="f" for="pKg">Kilon (kg)</label><input class="input num" id="pKg" type="number" inputmode="decimal" placeholder="65"></div>
+      <div class="it"><label class="f" for="pBirth">Bebeğin doğum tarihi</label><input class="input" id="pBirth" type="date"></div>
+      <div class="it"><label class="f">Doğum şekli</label><div class="seg" id="pType"><button data-v="normal">Normal</button><button data-v="sezaryen">Sezaryen</button></div></div>
+      <div class="it row"><div class="grow"><b>Doktor onayı aldım</b><div class="small muted">Kontrol muayenesi yapıldı.</div></div>
         <label class="switch"><input type="checkbox" id="pOk"><span></span></label></div>
     </div>
-    <div class="card stack" style="margin-top:12px">
-      <b>Koç</b>
-      <div class="row"><div class="grow">Sesli koç</div><label class="switch"><input type="checkbox" id="cOn" checked><span></span></label></div>
-      <div><label class="f">Bilgi verme sıklığı</label><div class="seg" id="cFreq"><button data-v="150">Az</button><button data-v="90">Normal</button><button data-v="55">Sık</button></div></div>
-      <div><label class="f">Konuşma hızı</label><div class="seg" id="cRate"><button data-v="0.9">Yavaş</button><button data-v="1">Normal</button><button data-v="1.1">Hızlı</button></div></div>
-      <button class="btn ghost block" id="testVoice">Sesi dene</button>
+    <h3 class="sec">Koç</h3>
+    <div class="group">
+      <div class="it row"><div class="grow"><b>Sesli koç</b></div><label class="switch"><input type="checkbox" id="cOn" checked><span></span></label></div>
+      <div class="it"><label class="f">Bilgi verme sıklığı</label><div class="seg" id="cFreq"><button data-v="150">Az</button><button data-v="90">Normal</button><button data-v="55">Sık</button></div></div>
+      <div class="it"><label class="f">Konuşma hızı</label><div class="seg" id="cRate"><button data-v="0.9">Yavaş</button><button data-v="1">Normal</button><button data-v="1.1">Hızlı</button></div></div>
+      <div class="it"><button class="btn ghost block" id="testVoice">Sesi dene</button></div>
     </div>
-    <p class="small muted center" style="margin:18px 0">Kalori, ACSM yürüme/koşu denklemiyle kilona ve bandın gerçek hızına göre hesaplanır.<br>Bu uygulama tıbbi tavsiye yerine geçmez.</p>
+    <p class="small muted center" style="margin:20px 0">Kalori, ACSM yürüme/koşu denklemiyle kilona ve bandın gerçek hızına göre hesaplanır.<br>Bu uygulama tıbbi tavsiye yerine geçmez.</p>
   </section>
 </div>
 
 <nav>
-  <button data-tab="programlar" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10h8M8 14h5"/></svg>Programlar</button>
+  <button data-tab="programlar" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfa</button>
   <button data-tab="antrenman"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Antrenman</button>
   <button data-tab="istatistik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>İstatistik</button>
   <button data-tab="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
@@ -332,6 +372,7 @@ const DEMO = Number(new URLSearchParams(location.search).get("demo") || 0); // ?
 
 /* ============ Programlar ============ */
 // adım: [dakika, km/s, etiket]
+/*SES-BASLA*/
 function aralik(n, a, b) { const r = []; for (let i = 0; i < n; i++) r.push(a, b); return r; }
 const PROGRAMLAR = [
   { id: "p1", ad: "İlk Adımlar", seviye: 1, hafta: 6, aciklama: "Kontrolden sonraki ilk yürüyüşler. Çok hafif tempo; duruşa, nefese ve pelvik tabana odaklan.",
@@ -351,56 +392,6 @@ const PROGRAMLAR = [
   { id: "p8", ad: "Koşuya Hazırlık", seviye: 5, hafta: 12, aciklama: "En erken 12. haftadan sonra, doktor onayıyla. Pelvik tabanında sorun yoksa kısa hafif koşular.",
     adimlar: [[5, 4.0, "Isınma"], [5, 4.8, "Hızlı yürüyüş"], ...aralik(6, [1, 6.5, "Hafif koşu"], [2, 4.5, "Yürüyüş"]), [5, 3.5, "Soğuma"]] }
 ];
-const tumProgramlar = () => [...PROGRAMLAR, ...store.get("kb_programlar", [])];
-const progBul = id => tumProgramlar().find(p => p.id === id);
-const progSure = p => p.adimlar.reduce((a, s) => a + s[0], 0);
-
-/* ============ Profil ============ */
-let profil = Object.assign({ ad: "", kg: 65, dogum: "", tip: "normal", onay: false, koc: true, siklik: 90, hiz: 1 }, store.get("kb_profil", {}));
-const profilKaydet = () => store.set("kb_profil", profil);
-function dogumHaftasi() {
-  if (!profil.dogum) return null;
-  const d = (Date.now() - new Date(profil.dogum).getTime()) / 86400000;
-  return d >= 0 ? Math.floor(d / 7) : null;
-}
-function onerilenSeviye() {
-  const h = dogumHaftasi(); if (h == null) return null;
-  const e = h - (profil.tip === "sezaryen" ? 2 : 0);
-  if (e < 6) return 0;
-  if (e < 8) return 1; if (e < 10) return 2; if (e < 12) return 3; if (e < 16) return 4; return 5;
-}
-
-/* ============ Koç (ses) ============ */
-const koc = {
-  ses: null, sonMetin: "",
-  sesSec() {
-    if (!("speechSynthesis" in window)) return;
-    const v = speechSynthesis.getVoices().filter(v => /^tr/i.test(v.lang));
-    this.ses = v.find(v => /yelda/i.test(v.name)) || v[0] || null;
-  },
-  kilitAc() {
-    // iOS konuşmayı yalnızca bir dokunuşla başlatır; ilk dokunuşta sessiz bir cümleyle kilidi aç
-    if (this.acildi || !window.speechSynthesis) return; this.acildi = true;
-    const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u);
-  },
-  soyle(metin, onemli = true) {
-    $("#coachTxt").textContent = metin;
-    if (!profil.koc || !("speechSynthesis" in window)) return;
-    if (speechSynthesis.speaking) { if (!onemli) return; speechSynthesis.cancel(); }
-    const u = new SpeechSynthesisUtterance(metin.replace(/(\d),(\d)/g, "$1 virgül $2"));
-    u.lang = "tr-TR"; if (this.ses) u.voice = this.ses; u.rate = profil.hiz;
-    speechSynthesis.speak(u);
-  }
-};
-if ("speechSynthesis" in window) { koc.sesSec(); speechSynthesis.onvoiceschanged = () => koc.sesSec(); }
-const hizSoz = h => (Math.round(h * 10) % 10 === 0 ? String(Math.round(h)) : fmt1(h)) + " kilometre";
-function sureSoz(s) {
-  s = Math.round(s); const dk = Math.floor(s / 60), sn = s % 60;
-  if (dk && sn >= 30 && dk < 10) return dk + " buçuk dakika";
-  if (dk) return dk + " dakika"; return sn + " saniye";
-}
-const adSoz = () => profil.ad ? ", " + profil.ad : "";
-
 const BILGILER = [
   "Dünya Sağlık Örgütü doğum sonrası dönemde haftada en az 150 dakika orta tempolu aktivite öneriyor. Bugünkü yürüyüş de bu hedefe sayılıyor.",
   "Araştırmalar düzenli egzersizin doğum sonrası depresyon belirtilerini azaltabildiğini gösteriyor. Şu an hem bedenine hem ruhuna iyi geliyorsun.",
@@ -437,6 +428,130 @@ const IPUCLARI = [
   "Bir yudum su içmek için iyi bir an."
 ];
 const MOTIVASYON = ["Harika gidiyorsun", "Çok iyisin", "Ritmin çok güzel", "Böyle devam", "Gurur verici", "Süpersin"];
+
+/* Konuşma parçaları. Her parça ses/<ses>/liste.json içinde kayıtlıysa doğal sesle,
+   değilse telefonun sesiyle okunur. ses_uret.py bu bloğu çalıştırıp tüm parçaları üretir. */
+const virgul = x => x.toFixed(1).replace(".", ",").replace(/,0$/, "");
+const C = {
+  ilkAdim: "İlk adım:", hizlan: "Hızlanıyoruz.", yavasla: "Yavaşlıyoruz.", ayni: "Aynı hızla devam.", sonAdim: "Son adım!",
+  onSaniye: "On saniye sonra:", sonOn: "Son on saniye, bitiriyoruz!", ucIkiBir: "Üç, iki, bir.",
+  sonDakika: "Son bir dakika! Neredeyse bitti.", yari: "Yarıyı geçtik!",
+  mola: "Mola. Hazır olduğunda devam et'e bas, kaldığımız yerden sürdüreceğiz.",
+  devam: "Devam ediyoruz.", bantDurdu: "Bant durdu. Hazır olduğunda devam et'e bas, kaldığımız yerden sürdürürüz.",
+  koptu: "Bantla bağlantı koptu. Yeniden bağlanıp kaldığımız yerden devam edebiliriz.",
+  tebrik: "Tebrikler, programı bitirdin!", toplamda: "Bugün toplamda:", kapanis: "Şimdi biraz esne ve su iç. Kendinle gurur duy.",
+  erken: "Bugünlük bu kadar. Her dakika sayılır, dinlenmeyi unutma.",
+  test: "Merhaba, ben senin koçunum. Birlikte adım adım güçleneceğiz.",
+  ozelHosgeldin: "Merhaba! Bugün kendi programını yapıyoruz. Bant birkaç saniye içinde başlıyor."
+};
+const S = {
+  hiz: h => `${virgul(Math.round(h * 10) / 10)} kilometre.`,
+  dk: n => `${n} dakika.`,
+  oldu: n => n >= 1 ? `${n} dakika oldu.` : null,
+  km: x => Math.round(x * 10) >= 1 ? `${virgul(Math.round(x * 10) / 10)} kilometre.` : null,
+  kcal: k => Math.round(k / 5) >= 1 ? `${Math.round(k / 5) * 5} kalori.` : null,
+  nabiz: n => n > 40 ? `Nabzın ${Math.round(n)}.` : null,
+  kalanProgram: dk => dk >= 1 ? `Programın bitmesine ${dk} dakika var.` : "Programın bitmesine bir dakikadan az kaldı.",
+  kalanAdim: dk => dk >= 1 ? `Bu adımda ${dk} dakika kaldı.` : "Bu adımda bir dakikadan az kaldı.",
+  etiket: l => `${l}.`,
+  motiv: m => `${m}!`,
+  bilgi: b => `Biliyor muydun? ${b}`,
+  hosgeldin: p => PROGRAMLAR.some(x => x.id === p.id)
+    ? `Merhaba! Bugün ${p.ad} programını yapıyoruz: ${p.adimlar.reduce((a, s) => a + s[0], 0)} dakika, ${p.adimlar.length} adım. Bant birkaç saniye içinde başlıyor.`
+    : C.ozelHosgeldin
+};
+function sesKatalogu() {
+  const t = new Set(Object.values(C));
+  const r = (a, b, f, adim = 1) => { for (let i = a; i <= b + 1e-9; i += adim) { const v = f(Math.round(i * 10) / 10); v && t.add(v); } };
+  r(1, 8, S.hiz, 0.1); r(1, 60, S.dk); r(1, 120, S.oldu); r(0.1, 15, S.km, 0.1); r(5, 1000, S.kcal, 5);
+  r(50, 200, S.nabiz); r(0, 120, S.kalanProgram); r(0, 60, S.kalanAdim);
+  PROGRAMLAR.forEach(p => { t.add(S.hosgeldin(p)); p.adimlar.forEach(a => t.add(S.etiket(a[2]))); });
+  for (let i = 1; i <= 30; i++) t.add(S.etiket(`Adım ${i}`));
+  ["Isınma", "Soğuma", "Adım"].forEach(l => t.add(S.etiket(l)));
+  MOTIVASYON.forEach(m => t.add(S.motiv(m))); IPUCLARI.forEach(x => t.add(x)); BILGILER.forEach(b => t.add(S.bilgi(b)));
+  return [...t];
+}
+/*SES-BITIR*/
+const tumProgramlar = () => [...PROGRAMLAR, ...store.get("kb_programlar", [])];
+const progBul = id => tumProgramlar().find(p => p.id === id);
+const progSure = p => p.adimlar.reduce((a, s) => a + s[0], 0);
+
+/* ============ Profil ============ */
+let profil = Object.assign({ ad: "", kg: 65, dogum: "", tip: "normal", onay: false, koc: true, siklik: 90, hiz: 1 }, store.get("kb_profil", {}));
+const profilKaydet = () => store.set("kb_profil", profil);
+function dogumHaftasi() {
+  if (!profil.dogum) return null;
+  const d = (Date.now() - new Date(profil.dogum).getTime()) / 86400000;
+  return d >= 0 ? Math.floor(d / 7) : null;
+}
+function onerilenSeviye() {
+  const h = dogumHaftasi(); if (h == null) return null;
+  const e = h - (profil.tip === "sezaryen" ? 2 : 0);
+  if (e < 6) return 0;
+  if (e < 8) return 1; if (e < 10) return 2; if (e < 12) return 3; if (e < 16) return 4; return 5;
+}
+
+/* ============ Koç (ses) ============ */
+const SES_ADI = "emel";
+const koc = {
+  harita: {}, kuyruk: [], oynuyor: false, ttsSes: null, acildi: false,
+  player: new Audio(),
+  async yukle() {
+    try { this.harita = await (await fetch(`ses/${SES_ADI}/liste.json`, { cache: "no-cache" })).json(); } catch { this.harita = {}; }
+    try { if (navigator.audioSession) navigator.audioSession.type = "transient"; } catch {}
+  },
+  ttsSec() {
+    if (!window.speechSynthesis) return;
+    const v = speechSynthesis.getVoices().filter(v => /^tr/i.test(v.lang));
+    this.ttsSes = v.find(v => /enhanced|premium|gelişmiş/i.test(v.name)) || v[0] || null;
+  },
+  kilitAc() {
+    // iOS sesi yalnızca bir dokunuşla başlatır; ilk dokunuşta sessiz bir oynatmayla kilidi aç
+    if (this.acildi) return; this.acildi = true;
+    const dosya = this.harita[C.ucIkiBir];
+    if (dosya && !this.oynuyor) {
+      this.player.muted = true; this.player.src = `ses/${SES_ADI}/${dosya}.mp3`;
+      this.player.play().then(() => { if (!this.oynuyor) this.player.pause(); this.player.muted = false; }).catch(() => { this.player.muted = false; });
+    }
+    if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }
+  },
+  dur() {
+    this.kuyruk = []; this.oynuyor = false;
+    try { this.player.pause(); } catch {}
+    if (window.speechSynthesis) speechSynthesis.cancel();
+  },
+  soyle(parcalar, onemli = true) {
+    parcalar = [].concat(parcalar).filter(Boolean);
+    $("#coachTxt").textContent = parcalar.join(" ");
+    if (!profil.koc) return;
+    if (this.oynuyor) { if (!onemli) return; this.dur(); }
+    this.kuyruk = parcalar; this.oynuyor = true; this.sonraki();
+  },
+  sonraki() {
+    const p = this.kuyruk.shift();
+    if (!p) { this.oynuyor = false; return; }
+    const dosya = this.harita[p];
+    if (dosya) {
+      this.player.muted = false;
+      this.player.src = `ses/${SES_ADI}/${dosya}.mp3`;
+      this.player.playbackRate = profil.hiz; this.player.preservesPitch = true;
+      this.player.play().catch(() => this.tts(p));
+    } else this.tts(p);
+  },
+  tts(p) {
+    if (!window.speechSynthesis) return this.sonraki();
+    const u = new SpeechSynthesisUtterance(p.replace(/(\d),(\d)/g, "$1 virgül $2"));
+    u.lang = "tr-TR"; if (this.ttsSes) u.voice = this.ttsSes; u.rate = profil.hiz;
+    u.onend = u.onerror = () => this.sonraki();
+    speechSynthesis.speak(u);
+  }
+};
+koc.player.addEventListener("ended", () => { if (koc.oynuyor) koc.sonraki(); });
+koc.player.addEventListener("error", () => { if (koc.oynuyor) koc.sonraki(); });
+koc.yukle();
+if (window.speechSynthesis) { koc.ttsSec(); speechSynthesis.onvoiceschanged = () => koc.ttsSec(); }
+document.addEventListener("pointerdown", () => koc.kilitAc(), { once: true });
+const dkY = s => Math.floor(s / 60);
 
 /* ============ Bluetooth (FTMS) ============ */
 const FTMS = "00001826-0000-1000-8000-00805f9b34fb";
@@ -496,7 +611,7 @@ async function baglan() {
 }
 function koptu() {
   bant.bagli = false; bant.cp = null; bant.hiz = 0; baglantiCiz();
-  if (oturum && durum === "calisiyor") { durum = "mola"; koc.soyle("Bantla bağlantı koptu. Yeniden bağlanıp kaldığımız yerden devam edebiliriz.", true); }
+  if (oturum && durum === "calisiyor") { durum = "mola"; koc.soyle([C.koptu]); }
   ciz();
 }
 function baglantiCiz() {
@@ -559,17 +674,15 @@ function programSec(id) {
 
 async function baslat() {
   if (!oturum) return;
-  if (!bant.bagli && !(await baglan())) return;
-  if (!(await kontrolAl())) { toast("Bant kontrol izni vermedi. FitShow açıksa kapat."); return; }
   const ilk = oturum.gecen < 1;
   const { i, son } = adimBul(oturum.gecen);
   if (i === null) return bitir(true);
-  if (ilk) {
-    const p = oturum.program;
-    koc.soyle(`Merhaba${adSoz()}! Bugün ${p.ad} programını yapıyoruz: ${progSure(p)} dakika, ${p.adimlar.length} adım. Bant üç saniye içinde başlıyor. İlk adım ${p.adimlar[0][2].toLocaleLowerCase("tr")}, ${hizSoz(hedefHiz(0))}.`);
-  } else {
-    koc.soyle(`Devam ediyoruz${adSoz()}. ${oturum.program.adimlar[i][2]}, ${hizSoz(hedefHiz(i))}. Bu adımda ${sureSoz(son - oturum.gecen)} kaldı.`);
-  }
+  // Konuşmayı dokunuşun içinde başlat (iOS ses izni için), bağlantıyı sonra kur
+  const p = oturum.program;
+  if (ilk) koc.soyle([S.hosgeldin(p), C.ilkAdim, S.etiket(p.adimlar[0][2]), S.hiz(hedefHiz(0))]);
+  else koc.soyle([C.devam, S.etiket(p.adimlar[i][2]), S.hiz(hedefHiz(i)), S.kalanAdim(dkY(son - oturum.gecen))]);
+  if (!bant.bagli && !(await baglan())) { koc.dur(); return; }
+  if (!(await kontrolAl())) { koc.dur(); toast("Bant kontrol izni vermedi. FitShow açıksa kapat."); return; }
   await calistir();
   durum = "calisiyor"; sonAdim = i;
   basladiAn = sonHareket = performance.now() / 1000;
@@ -577,8 +690,9 @@ async function baslat() {
   wakeAl(); ciz();
 }
 async function duraklat(sebep) {
-  durum = "mola"; await durdur();
-  koc.soyle(sebep || `Mola. Hazır olduğunda devam et'e bas, kaldığımız yerden sürdüreceğiz. Programın ${sureSoz(toplamSn() - oturum.gecen)} kısmı kaldı.`);
+  durum = "mola";
+  koc.soyle([C.mola, S.kalanProgram(dkY(toplamSn() - oturum.gecen))]);
+  await durdur();
   oturumKaydet(); ciz();
   try { wakeLock && wakeLock.release(); } catch {}
 }
@@ -593,8 +707,8 @@ async function bitir(tamam) {
   if (durum === "calisiyor" || bant.hiz > 0) await durdur();
   const o = oturum;
   if (o.sure >= 30) gecmiseYaz();
-  if (tamam) koc.soyle(`Tebrikler${adSoz()}, programı bitirdin! ${fmt2(o.mesafe)} kilometre yürüdün ve yaklaşık ${Math.round(o.kcal)} kalori yaktın. Şimdi biraz esne ve su iç. Kendinle gurur duy.`);
-  else koc.soyle(`Bugünlük bu kadar. ${Math.round(o.sure / 60)} dakika hareket ettin, bu da sayılır. Dinlenmeyi unutma.`);
+  if (tamam) koc.soyle([C.tebrik, C.toplamda, S.km(o.mesafe), S.kcal(o.kcal), C.kapanis]);
+  else koc.soyle([C.erken]);
   oturum = null; store.del("kb_aktif"); durum = "hazir"; sonAdim = null;
   try { wakeLock && wakeLock.release(); } catch {}
   ozetGoster(o, tamam); ciz(); istatistikCiz();
@@ -609,21 +723,20 @@ function kocKontrol(i, bas, son) {
   if (i !== sonAdim) {
     if (sonAdim !== null) {
       const once = hedefHiz(sonAdim), simdi = hedefHiz(i);
-      const yon = simdi > once + 0.05 ? "Hızlanıyoruz" : simdi < once - 0.05 ? "Yavaşlıyoruz" : "Aynı hızla devam";
-      const son_ = i === a.length - 1 ? " Son adım!" : "";
-      koc.soyle(`${a[i][2]}.${son_} ${yon}, ${hizSoz(simdi)}, ${sureSoz(a[i][0] * 60)}.`);
+      const yon = simdi > once + 0.05 ? C.hizlan : simdi < once - 0.05 ? C.yavasla : C.ayni;
+      koc.soyle([S.etiket(a[i][2]), i === a.length - 1 ? C.sonAdim : null, yon, S.hiz(simdi), S.dk(a[i][0])]);
     }
     sonAdim = i; zorlaBitis = performance.now() / 1000 + 25; sonBilgi = o.gecen;
     return;
   }
   const sonraki = a[i + 1];
   if (kalan <= 10 && kalan > 4 && duyur(i + ":10")) {
-    koc.soyle(sonraki ? `On saniye sonra ${sonraki[2].toLocaleLowerCase("tr")}: ${hizSoz(hedefHiz(i + 1))}.` : "Son on saniye, bitiriyoruz!");
+    koc.soyle(sonraki ? [C.onSaniye, S.etiket(sonraki[2]), S.hiz(hedefHiz(i + 1))] : [C.sonOn]);
     return;
   }
-  if (kalan <= 3.5 && sonraki && duyur(i + ":3")) { koc.soyle("Üç, iki, bir."); return; }
-  if (T - o.gecen <= 60 && T > 300 && duyur("sondk")) { koc.soyle(`Son bir dakika${adSoz()}! Neredeyse bitti.`); return; }
-  if (o.gecen >= T / 2 && T > 300 && duyur("yari")) { koc.soyle(`Yarıyı geçtik! ${fmt2(o.mesafe)} kilometre yürüdün. ${MOTIVASYON[Math.floor(Math.random() * MOTIVASYON.length)]}.`, false); sonBilgi = o.gecen; return; }
+  if (kalan <= 3.5 && sonraki && duyur(i + ":3")) { koc.soyle([C.ucIkiBir]); return; }
+  if (T - o.gecen <= 60 && T > 300 && duyur("sondk")) { koc.soyle([C.sonDakika]); return; }
+  if (o.gecen >= T / 2 && T > 300 && duyur("yari")) { koc.soyle([C.yari, S.km(o.mesafe), S.motiv(MOTIVASYON[Math.floor(Math.random() * MOTIVASYON.length)])], false); sonBilgi = o.gecen; return; }
   // düzenli bilgi
   if (o.gecen - sonBilgi >= profil.siklik && kalan > 25 && adimdaGecen > 15) {
     sonBilgi = o.gecen;
@@ -631,10 +744,10 @@ function kocKontrol(i, bas, son) {
     let m;
     if (tur === "istat") {
       const dk = Math.floor(o.sure / 60);
-      m = `${MOTIVASYON[bilgiSira % MOTIVASYON.length]}${adSoz()}. ${dk} dakika oldu: ${fmt2(o.mesafe)} kilometre, ${Math.round(o.kcal)} kalori.` + (bant.nabiz ? ` Nabzın ${bant.nabiz}.` : "") + ` Programın bitmesine ${sureSoz(T - o.gecen)} var.`;
+      m = [S.motiv(MOTIVASYON[bilgiSira % MOTIVASYON.length]), S.oldu(dk), S.km(o.mesafe), S.kcal(o.kcal), S.nabiz(bant.nabiz), S.kalanProgram(dkY(T - o.gecen))];
     } else if (tur === "bilgi") {
       const sira = store.get("kb_bilgi", 0); store.set("kb_bilgi", sira + 1);
-      m = "Biliyor muydun? " + BILGILER[sira % BILGILER.length];
+      m = [S.bilgi(BILGILER[sira % BILGILER.length])];
     } else {
       m = IPUCLARI[Math.floor(Math.random() * IPUCLARI.length)];
     }
@@ -655,7 +768,7 @@ function tick() {
     } else if (simdi - basladiAn > 15 / (DEMO || 1) && simdi - sonHareket > 6 / (DEMO || 1)) {
       // Bant konsoldan durduruldu
       durum = "mola";
-      koc.soyle("Bant durdu. Hazır olduğunda devam et'e bas, kaldığımız yerden sürdürürüz.");
+      koc.soyle([C.bantDurdu]);
     }
     const { i, bas, son } = adimBul(o.gecen);
     if (i === null) { durum = "hazir"; bitir(true); }
@@ -682,7 +795,13 @@ function sekme(ad) {
 }
 $$("nav button").forEach(b => b.onclick = () => sekme(b.dataset.tab));
 
-function seviyeHtml(n) { return '<span class="levels">' + [1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? "on" : ""}"></i>`).join("") + "</span>"; }
+const SEVIYE_RENK = ["var(--amber)", "var(--mint)", "#2DD4BF", "var(--sky)", "var(--violet)", "#FF5E8A"];
+const IKON = {
+  sure: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  km: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  kcal: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.9-3.2-6.4-4.4-10.4C12 7 10 9.6 10 12c-1.5-.7-2.3-2-2.5-3.5C6 10 5 12.4 5 15.4 5 19.3 8 22 12 22z"/></svg>'
+};
+const progTahmin = p => ({ km: p.adimlar.reduce((a, s) => a + s[1] * s[0] / 60, 0), kcal: p.adimlar.reduce((a, s) => a + kcalDk(s[1]) * s[0], 0) });
 function sparkHtml(p, h = 36) {
   const tot = progSure(p), hz = p.adimlar.map(s => s[1]), mn = Math.min(...hz), mx = Math.max(...hz);
   return `<div class="spark" style="height:${h}px">` + p.adimlar.map(s =>
@@ -690,7 +809,19 @@ function sparkHtml(p, h = 36) {
 }
 function programlariCiz() {
   const onr = onerilenSeviye(), h = dogumHaftasi();
-  $("#hello").textContent = profil.ad ? `Merhaba ${profil.ad}` : "Koşu bandı koçun";
+  const saat = new Date().getHours(), selam = saat < 12 ? "Günaydın" : saat < 18 ? "İyi günler" : "İyi akşamlar";
+  $("#hello").textContent = profil.ad ? `${selam} ${profil.ad}` : selam;
+  $("#helloSub").textContent = h != null ? `Doğum sonrası ${h}. hafta` : "Koşu bandı koçun";
+  $("#meIni").textContent = (profil.ad || "A").trim()[0].toLocaleUpperCase("tr");
+  // haftalık özet
+  const g = store.get("kb_gecmis", []), bh = haftaBasi(Date.now()), hf = g.filter(x => x.t >= bh);
+  const dk = hf.reduce((a, x) => a + x.sure, 0) / 60;
+  $("#heroMin").textContent = Math.round(dk);
+  $("#heroBar").style.width = Math.min(100, dk / 150 * 100) + "%";
+  $("#heroKm").textContent = fmt1(hf.reduce((a, x) => a + x.mesafe, 0));
+  $("#heroKcal").textContent = Math.round(hf.reduce((a, x) => a + x.kcal, 0));
+  $("#heroSess").textContent = hf.length;
+  $("#heroStreak").textContent = `${seriHesapla(g)} gün seri`;
   let txt = "Doğum sonrası, adım adım güçlenmek için hazırlandı.";
   if (onr === 0) txt = `Doğumdan bu yana ${h}. hafta. Doktor kontrolünden önce egzersize başlama; kontrolden sonra Seviye 1 ile başla.`;
   else if (onr) txt = `Doğumdan bu yana ${h}. hafta. Sana önerilen: Seviye ${onr} ve altı.`;
@@ -701,10 +832,12 @@ function programlariCiz() {
   $("#progList").innerHTML = tumProgramlar().map(p => {
     const onerilen = onr && p.seviye && p.seviye <= onr && p.seviye >= onr - 1;
     const tag = ozel.includes(p.id) ? '<span class="tag">Kendi programın</span>' : onerilen ? '<span class="tag sage">Önerilen</span>' :
-      (onr != null && p.seviye > onr) ? `<span class="tag">${p.hafta}. haftadan sonra</span>` : "";
-    return `<button class="card prog" data-id="${esc(p.id)}">
-      <div class="row"><h3 class="grow">${esc(p.ad)}</h3>${tag}</div>
-      <div class="meta"><span>${progSure(p)} dk</span>·<span>${p.adimlar.length} adım</span>·<span>en yüksek ${fmt1(Math.max(...p.adimlar.map(s => s[1])))} km/s</span>${p.seviye ? "·" + seviyeHtml(p.seviye) : ""}</div>
+      (onr != null && p.seviye > onr) ? `<span class="tag">${({ 1: 6, 2: 8, 3: 10, 4: 12, 5: 16 })[p.seviye] + (profil.tip === "sezaryen" ? 2 : 0)}. haftadan sonra</span>` : "";
+    const tm = progTahmin(p);
+    return `<button class="card prog" data-id="${esc(p.id)}" style="--lv:${SEVIYE_RENK[p.seviye || 0]}">
+      <div class="row"><span class="lvl grow">${p.seviye ? "Seviye " + p.seviye : "Kendi programın"}</span>${ozel.includes(p.id) ? "" : tag}</div>
+      <h4>${esc(p.ad)}</h4>
+      <div class="meta"><span>${IKON.sure}<b>${progSure(p)}</b> dk</span><span>${IKON.km}<b>${fmt1(tm.km)}</b> km</span><span>${IKON.kcal}<b>~${Math.round(tm.kcal / 5) * 5}</b> kcal</span></div>
       ${sparkHtml(p)}</button>`;
   }).join("");
   $$("#progList .prog").forEach(b => b.onclick = () => programDetay(b.dataset.id));
@@ -775,7 +908,11 @@ function ciz() {
   const h = hedefHiz(i);
   $("#wProgName").textContent = o.program.ad;
   $("#wState").textContent = durum === "calisiyor" ? (bant.hiz > 0 ? "Devam ediyor" : "Bant başlıyor…") : durum === "mola" ? "Mola" : (o.gecen > 1 ? "Kaldığın yerden devam" : "Hazır");
-  $("#wTotal").textContent = `${mmss(o.gecen)} / ${mmss(T)}`;
+  $("#wStateBox").className = "state" + (durum === "calisiyor" ? " live" : durum === "mola" ? " pause" : "");
+  $("#wElapsed").textContent = mmss(o.gecen);
+  $("#wTotal").textContent = mmss(T);
+  $("#wBar").style.width = Math.min(100, o.gecen / T * 100) + "%";
+  $("#coachLine").classList.toggle("speaking", koc.oynuyor);
   $("#wTarget").innerHTML = `${fmt1(h)}<small>km/s</small>`;
   $("#wStep").textContent = `${a[i][2]} · ${i + 1}/${a.length}`;
   $("#wStepLeft").textContent = `kalan ${mmss(son - o.gecen)}`;
@@ -808,7 +945,7 @@ function hizDegis(d) {
   oturum.ekle[i] = Math.round(((oturum.ekle[i] || 0) + d) * 10) / 10;
   const h = hedefHiz(i);
   if (durum === "calisiyor") { zorlaBitis = performance.now() / 1000 + 25; sonGonderim = 0; }
-  koc.soyle(hizSoz(h) + ".");
+  koc.soyle([S.hiz(h)]);
   oturumKaydet(); ciz();
 }
 $("#skipBtn").onclick = () => {
@@ -816,7 +953,7 @@ $("#skipBtn").onclick = () => {
   oturum.gecen = son + 0.01; oturumKaydet(); ciz();
 };
 $("#finishBtn").onclick = () => { if (confirm("Antrenmanı bitirmek istiyor musun?")) bitir(false); };
-$("#muteBtn").onclick = () => { profil.koc = !profil.koc; profilKaydet(); if (!profil.koc && window.speechSynthesis) speechSynthesis.cancel(); profilCiz(); ciz(); };
+$("#muteBtn").onclick = () => { profil.koc = !profil.koc; profilKaydet(); if (!profil.koc) koc.dur(); profilCiz(); ciz(); };
 $("#connBtn").onclick = () => { if (!bant.bagli) baglan(); };
 
 function ozetGoster(o, tamam) {
@@ -831,6 +968,12 @@ function ozetGoster(o, tamam) {
 }
 
 /* ---- İstatistik ---- */
+function seriHesapla(g) {
+  const gunler = new Set(g.map(x => new Date(x.t).toDateString()));
+  let seri = 0, d = new Date(); if (!gunler.has(d.toDateString())) d.setDate(d.getDate() - 1);
+  while (gunler.has(d.toDateString())) { seri++; d.setDate(d.getDate() - 1); }
+  return seri;
+}
 function haftaBasi(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); }
 function istatistikCiz() {
   const g = store.get("kb_gecmis", []);
@@ -848,10 +991,7 @@ function istatistikCiz() {
   $("#kAvg").textContent = sn ? fmt1(km / (sn / 3600)) : "0";
   $("#kHours").textContent = fmt1(sn / 3600);
   // seri: arka arkaya antrenman yapılan gün sayısı (bugün ya da dün dahil)
-  const gunler = new Set(g.map(x => new Date(x.t).toDateString()));
-  let seri = 0, d = new Date(); if (!gunler.has(d.toDateString())) d.setDate(d.getDate() - 1);
-  while (gunler.has(d.toDateString())) { seri++; d.setDate(d.getDate() - 1); }
-  $("#kStreak").textContent = seri;
+  $("#kStreak").textContent = seriHesapla(g);
   grafikCiz(g, buHafta);
   const AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
   $("#history").innerHTML = g.length ? g.slice(0, 30).map((x, k) => { const t = new Date(x.t); return `<div class="hist-item">
@@ -882,7 +1022,7 @@ function grafikCiz(g, buHafta) {
   veri.forEach((v, k) => {
     const x = k * gap + (gap - bw) / 2, yy = y(v.dk), bh = Math.max(0, h - pb - yy), son = k === n - 1;
     const d = new Date(v.bas);
-    if (bh > 0) s += `<path d="M${x},${h - pb} V${yy + 4} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${h - pb} Z" fill="${css.getPropertyValue("--accent")}" opacity="${son ? 1 : .55}"/>`;
+    if (bh > 0) s += `<path d="M${x},${h - pb} V${yy + 4} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${h - pb} Z" fill="url(#ringgrad)" opacity="${son ? 1 : .45}"/>`;
     if (son && v.dk > 0) s += `<text x="${x + bw / 2}" y="${yy - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="${css.getPropertyValue("--ink")}">${Math.round(v.dk)}</text>`;
     s += `<text x="${x + bw / 2}" y="${h - 6}" text-anchor="middle" font-size="11" fill="${css.getPropertyValue("--muted")}">${son ? "bu hf" : d.getDate() + "/" + (d.getMonth() + 1)}</text>`;
     s += `<rect x="${k * gap}" y="0" width="${gap}" height="${h}" fill="transparent" data-k="${k}"/>`;
@@ -913,7 +1053,7 @@ $("#pKg").oninput = e => { profil.kg = parseFloat(e.target.value) || 65; profilK
 $("#pBirth").onchange = e => { profil.dogum = e.target.value; profilKaydet(); programlariCiz(); };
 $("#pOk").onchange = e => { profil.onay = e.target.checked; profilKaydet(); programlariCiz(); };
 $("#cOn").onchange = e => { profil.koc = e.target.checked; profilKaydet(); ciz(); };
-$("#testVoice").onclick = () => { koc.kilitAc(); const k = profil.koc; profil.koc = true; koc.soyle(`Merhaba${adSoz()}, ben senin koçunum. Birlikte adım adım güçleneceğiz.`); profil.koc = k; };
+$("#testVoice").onclick = () => { koc.kilitAc(); const k = profil.koc; profil.koc = true; koc.soyle([C.test]); profil.koc = k; };
 
 /* ---- Başlangıç ---- */
 if (!navigator.bluetooth && !DEMO) $("#noBt").classList.remove("hidden");
