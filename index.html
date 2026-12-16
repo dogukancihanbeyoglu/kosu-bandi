@@ -251,6 +251,7 @@ nav button.on{color:var(--ink)}
       <div class="coachline" id="coachLine">
         <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
         <div class="bubble grow" id="coachTxt">Hazır olduğunda başlat'a bas.</div>
+        <button class="pill" id="outBtn2" aria-label="Ses çıkışı" style="flex:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="M12 15l5 6H7z"/></svg>Çıkış</button>
       </div>
       <div class="controls">
         <button class="round" id="minusBtn" aria-label="Yavaşla">−</button>
@@ -315,6 +316,7 @@ nav button.on{color:var(--ink)}
         <label class="switch"><input type="checkbox" id="cSilent"><span></span></label></div>
       <div class="it row"><button class="btn ghost grow" id="testVoice" style="height:46px;font-size:15px">Sesi dene</button>
         <button class="btn ghost grow" id="diagBtn" style="height:46px;font-size:15px">Ses testi</button></div>
+      <div class="it"><button class="btn block" id="outBtn" style="height:46px;font-size:15px">Ses çıkışını seç (bandın hoparlörü)</button></div>
     </div>
     <h3 class="sec">Veriler</h3>
     <div class="group">
@@ -513,12 +515,25 @@ const koc = {
     // iOS'ta Web Audio, sessiz düğmesi açıkken susar. Arkada sessiz bir <audio> döngüsü çalmak bunu aşar.
     if (!profil.sessizMod) { if (this.sessizEl) { this.sessizEl.pause(); this.sessizEl = null; } return; }
     if (this.sessizEl) { if (this.sessizEl.paused) this.sessizEl.play().catch(() => {}); return; }
+    const el = this.sessizOge();
+    el.play().catch(() => {});
+    this.sessizEl = el;
+  },
+  sessizOge() {
     const n = 8000, buf = new ArrayBuffer(44 + n * 2), d = new DataView(buf), w = (o, s) => [...s].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0)));
     w(0, "RIFF"); d.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
     d.setUint32(24, 8000, true); d.setUint32(28, 16000, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, "data"); d.setUint32(40, n * 2, true);
     const el = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
-    el.loop = true; el.setAttribute("playsinline", ""); el.play().then(() => { this.sessizEl = el; }).catch(() => {});
-    this.sessizEl = el;
+    el.loop = true; el.setAttribute("playsinline", ""); el.setAttribute("x-webkit-airplay", "allow");
+    return el;
+  },
+  cikisSec() {
+    // iPhone'un ses çıkışı penceresini aç (bandın hoparlörü burada seçilir)
+    this.kilitAc();
+    const el = this.sessizEl || (this.cikisEl ||= this.sessizOge());
+    if (el.paused) el.play().catch(() => {});
+    if (el.webkitShowPlaybackTargetPicker) { try { el.webkitShowPlaybackTargetPicker(); return; } catch {} }
+    toast("Denetim Merkezi'ni aç, ses kutusundaki çıkış simgesinden bandın hoparlörünü seç.");
   },
   ttsSec() {
     if (!window.speechSynthesis) return;
@@ -1121,6 +1136,7 @@ $("#pKg").oninput = e => { profil.kg = parseFloat(e.target.value) || 65; profilK
 $("#pBirth").onchange = e => { profil.dogum = e.target.value; profilKaydet(); programlariCiz(); };
 $("#cOn").onchange = e => { profil.koc = e.target.checked; profilKaydet(); ciz(); };
 $("#testVoice").onclick = () => { koc.kilitAc(); const k = profil.koc; profil.koc = true; koc.soyle([C.test]); profil.koc = k; };
+$("#outBtn").onclick = $("#outBtn2").onclick = () => koc.cikisSec();
 $("#cSilent").checked = !!profil.sessizMod;
 $("#cSilent").onchange = e => { profil.sessizMod = e.target.checked; profilKaydet(); koc.kilitAc(); };
 
