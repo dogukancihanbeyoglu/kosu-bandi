@@ -72,7 +72,7 @@ h2{font-size:28px;letter-spacing:-.02em;margin:18px 0 4px}
 /* Program kartları */
 .prog{display:block;width:100%;text-align:left}
 .prog h3{margin:0;font-size:18px;letter-spacing:-.01em}
-.prog .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-top:4px}
+.prog .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;white-space:nowrap;color:var(--muted);font-size:14px;margin-top:4px}
 .levels{display:inline-flex;gap:3px}.levels i{width:6px;height:6px;border-radius:2px;background:var(--line)}
 .levels i.on{background:var(--accent)}
 .spark{display:flex;align-items:flex-end;gap:2px;height:36px;margin-top:14px}
@@ -684,9 +684,9 @@ $$("nav button").forEach(b => b.onclick = () => sekme(b.dataset.tab));
 
 function seviyeHtml(n) { return '<span class="levels">' + [1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? "on" : ""}"></i>`).join("") + "</span>"; }
 function sparkHtml(p, h = 36) {
-  const tot = progSure(p), mx = 8;
+  const tot = progSure(p), hz = p.adimlar.map(s => s[1]), mn = Math.min(...hz), mx = Math.max(...hz);
   return `<div class="spark" style="height:${h}px">` + p.adimlar.map(s =>
-    `<span style="flex:${s[0] / tot};height:${Math.max(8, s[1] / mx * 100)}%"></span>`).join("") + "</div>";
+    `<span style="flex:${s[0] / tot};height:${30 + 70 * (mx > mn ? (s[1] - mn) / (mx - mn) : 1)}%"></span>`).join("") + "</div>";
 }
 function programlariCiz() {
   const onr = onerilenSeviye(), h = dogumHaftasi();
@@ -788,7 +788,8 @@ function ciz() {
   const tl = $("#timeline");
   if (tl.dataset.k !== o.programId + a.length) {
     tl.dataset.k = o.programId + a.length;
-    tl.innerHTML = a.map(s => `<span style="flex:${s[0]};height:${Math.max(10, s[1] / 8 * 100)}%"></span>`).join("") + '<div class="tl-marker"></div>';
+    const hz = a.map(s => s[1]), mn = Math.min(...hz), mx = Math.max(...hz);
+    tl.innerHTML = a.map(s => `<span style="flex:${s[0]};height:${30 + 70 * (mx > mn ? (s[1] - mn) / (mx - mn) : 1)}%"></span>`).join("") + '<div class="tl-marker"></div>';
   }
   [...tl.querySelectorAll("span")].forEach((s, k) => s.className = k < i ? "done" : k === i ? "cur" : "");
   tl.querySelector(".tl-marker").style.left = `calc(${Math.min(100, o.gecen / T * 100)}% - 1px)`;
